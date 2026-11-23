@@ -1,80 +1,207 @@
 <!doctype html>
 <html lang="th">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#about">My Portfolio</a>
-      <nav class="site-nav" aria-label="เมนูหลัก">
-        <a href="#about">เกี่ยวกับฉัน</a>
-        <a href="#skills">ทักษะ</a>
-        <a href="#projects">ผลงาน</a>
-        <a href="#cost-estimator">ประมาณราคา</a>
-      </nav>
-    </header>
 
-    <main class="page-content">
-      <section class="profile-card" id="about" aria-labelledby="profile-title">
-        <img
-          src="images/68219010017.jpg"
-          alt="รูปอ้ายก้อง"
-          class="profile-picture"
-        />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio - พงศทร จริยะวัฒนา</title>
+  <!-- Google Fonts: Prompt for modern Thai typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
 
-        <h1 id="profile-title">My profile</h1>
-        <p>ชื่อ-นามสกุล: <span id="fullname">พงศทร จริยะวัฒนา</span></p>
-        <p>ชื่อเล่น: <span id="nickname">ก้อง</span></p>
-        <p>รหัสประจำตัว: <span id="studentID">68219010017</span></p>
+<body>
+  <!-- Header with Branding, Navigation and Dark Mode Switch -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#about">
+        <span class="brand-badge">Portfolio</span>
+        <span class="brand-name">My Portfolio</span>
+      </a>
 
-        <div class="motto">
-          <h2>คติประจำใจ</h2>
-          <p id="motto">นอนก่อน ค่อยว่ากัน</p>
+      <div class="header-nav-wrapper">
+        <nav class="site-nav" aria-label="เมนูหลัก">
+          <a href="#about">เกี่ยวกับฉัน</a>
+          <a href="#skills">ทักษะ</a>
+          <a href="#projects">ผลงาน</a>
+          <a href="#cost-estimator">ประมาณราคา</a>
+        </nav>
+
+        <!-- Dark Mode Toggle Button -->
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="สลับโหมดมืด/สว่าง"
+          title="สลับโหมดมืด/สว่าง">
+          <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
+          <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
+          <span class="theme-text">โหมดมืด</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <!-- Profile Card (About) Section -->
+    <section class="profile-card" id="about" aria-labelledby="profile-title">
+      <div class="profile-image-container">
+        <img src="images/68219010017.jpg" alt="รูปอ้ายก้อง" class="profile-picture" />
+      </div>
+
+      <h1 id="profile-title">My profile</h1>
+
+      <div class="profile-info-grid">
+        <div class="info-row">
+          <span class="info-label">ชื่อ-นามสกุล:</span>
+          <span id="fullname" class="info-value">พงศทร จริยะวัฒนา</span>
         </div>
+        <div class="info-row">
+          <span class="info-label">ชื่อเล่น:</span>
+          <span id="nickname" class="info-value">ก้อง</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">รหัสประจำตัว:</span>
+          <span id="studentID" class="info-value">68219010017</span>
+        </div>
+      </div>
 
-        <button id="greetButton">ทักทาย</button>
-        <p id="greetingMessage">สวัสดีครับ</p>
-      </section>
+      <div class="motto">
+        <h2>คติประจำใจ</h2>
+        <p id="motto">นอนก่อน ค่อยว่ากัน</p>
+      </div>
 
-      <section class="content-section" id="skills" aria-labelledby="skills-title">
+      <div class="profile-action-group">
+        <button id="greetButton" type="button">ทักทาย</button>
+        <p id="greetingMessage" aria-live="polite">สวัสดีครับ</p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="content-section" id="skills" aria-labelledby="skills-title">
+      <div class="section-title-wrapper">
         <h2 id="skills-title">ทักษะที่สนใจ</h2>
-        <ul>
-          <li>นอนให้หลับ</li>
-          <li>นอนครับ</li>
-          <li>นอนอย่างมีคุณภาพ</li>
-        </ul>
-      </section>
+        <span class="section-subtitle">ความเชี่ยวชาญ & กิจวัตรประจำวัน</span>
+      </div>
+      <ul class="skills-list">
+        <li class="skill-item">
+          <span class="skill-badge-icon" aria-hidden="true">🛌</span>
+          <span class="skill-text">นอนให้หลับ</span>
+        </li>
+        <li class="skill-item">
+          <span class="skill-badge-icon" aria-hidden="true">😴</span>
+          <span class="skill-text">นอนครับ</span>
+        </li>
+        <li class="skill-item">
+          <span class="skill-badge-icon" aria-hidden="true">⭐</span>
+          <span class="skill-text">นอนอย่างมีคุณภาพ</span>
+        </li>
+      </ul>
+    </section>
 
-      <section class="content-section" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">ผลงานของฉัน</h2>
-        <article class="project-card">
+    <!-- Projects Section with Category Filter -->
+    <section class="content-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-title-wrapper">
+        <div class="title-with-badge">
+          <h2 id="projects-title">ผลงานของฉัน</h2>
+          <span id="projectCount" class="count-badge">4 รายการ</span>
+        </div>
+        <span class="section-subtitle">โครงการและผลงานที่สร้างสรรค์</span>
+      </div>
+
+      <!-- Filter Buttons for Categories -->
+      <div class="filter-controls" role="group" aria-label="กรองผลงานตามหมวดหมู่">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+          ทั้งหมด
+        </button>
+        <button type="button" class="filter-btn" data-filter="secret" aria-pressed="false">
+          โปรเจกต์ลับ & ขำขัน
+        </button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">
+          เว็บแอปพลิเคชัน
+        </button>
+        <button type="button" class="filter-btn" data-filter="lifestyle" aria-pressed="false">
+          ไลฟ์สไตล์ & การนอน
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="projectsGrid">
+        <!-- ผลงานเดิม (คงเนื้อหาและแท็กเดิมครบถ้วน 100%) -->
+        <article class="project-card" data-category="secret">
+          <div class="project-header">
+            <span class="project-category-tag tag-secret">โปรเจกต์ลับ</span>
+          </div>
           <h3>ไม่มีครับ</h3>
+          <p>ให้ทายครับ</p>
+        </article>
+
+        <!-- ผลงานเสริมให้สมบูรณ์และแสดงความสามารถของตัวกรอง -->
+        <article class="project-card" data-category="lifestyle">
+          <div class="project-header">
+            <span class="project-category-tag tag-lifestyle">ไลฟ์สไตล์ & การนอน</span>
+          </div>
+          <h3>Sleep Tracker Pro</h3>
           <p>
-            ให้ทายครับ
+            เว็บแอปพลิเคชันติดตามและวิเคราะห์สถิติการนอนหลับ เพื่อสนับสนุนคติประจำใจ "นอนก่อน ค่อยว่ากัน"
+            ให้มีประสิทธิภาพสูงสุด
           </p>
         </article>
-      </section>
 
-      <section
-        class="content-section"
-        id="cost-estimator"
-        aria-labelledby="cost-estimator-title"
-      >
+        <article class="project-card" data-category="web">
+          <div class="project-header">
+            <span class="project-category-tag tag-web">เว็บแอปพลิเคชัน</span>
+          </div>
+          <h3>Web Cost Estimator</h3>
+          <p>
+            เครื่องมือคำนวณและประเมินค่าบริการจัดทำเว็บไซต์แบบเรียลไทม์ ในอัตราหน้าละ 500 บาท สะดวกรวดเร็วและแม่นยำ
+          </p>
+        </article>
+
+        <article class="project-card" data-category="lifestyle">
+          <div class="project-header">
+            <span class="project-category-tag tag-lifestyle">ไลฟ์สไตล์ & การนอน</span>
+          </div>
+          <h3>Smart Bedtime Alarm</h3>
+          <p>
+            ระบบแจ้งเตือนเวลาเข้านอนอัตโนมัติ ช่วยควบคุมการนอนหลับให้พักผ่อนเต็มอิ่มครบ 8 ชั่วโมงในทุกๆ คืน
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cost Estimator Section -->
+    <section class="content-section" id="cost-estimator" aria-labelledby="cost-estimator-title">
+      <div class="section-title-wrapper">
         <h2 id="cost-estimator-title">ประมาณค่าบริการพัฒนาเว็บไซต์</h2>
-        <p>ค่าพัฒนาเว็บไซต์หน้าละ 500 บาท</p>
-        <p id="estimateMessage" aria-live="polite">
-          กำลังรอข้อมูลจำนวนหน้าที่ต้องการ
-        </p>
-      </section>
-    </main>
+        <span class="section-subtitle">บริการมาตรฐาน ราคาย่อมเยาและโปร่งใส</span>
+      </div>
+      <p class="cost-rate-notice">ค่าพัฒนาเว็บไซต์หน้าละ <strong>500 บาท</strong></p>
 
-    <footer class="site-footer">
-      <p>พัฒนาโดย Copilot</p>
-      <p>ft.นายพงศทร จริยะวัฒนา</p>
-    </footer>
-  </body>
+      <!-- Interactive Recalculator Form -->
+      <div class="estimator-box">
+        <label for="pageInput" class="estimator-label">ระบุจำนวนหน้าที่ต้องการประเมินใหม่:</label>
+        <div class="estimator-input-row">
+          <input type="number" id="pageInput" min="1" value="1" placeholder="จำนวนหน้า" />
+          <button type="button" id="calcButton" class="calc-btn">คำนวณราคา</button>
+        </div>
+      </div>
+
+      <p id="estimateMessage" aria-live="polite">
+        กำลังรอข้อมูลจำนวนหน้าที่ต้องการ
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-developer">พัฒนาโดย Copilot</p>
+      <p class="footer-collaborator">ft. นายพงศทร จริยะวัฒนา</p>
+      <p class="footer-copy">&copy; 2026 My Portfolio. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
 </html>
