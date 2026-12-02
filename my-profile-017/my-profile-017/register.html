@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>สมัครสมาชิก | My Portfolio - พงศทร จริยะวัฒนา</title>
+  <!-- Google Fonts: Prompt ให้ตรงกับหน้า Portfolio หลัก -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- ส่วนหัวและแถบเมนูนำทาง (Header & Navigation) ใช้โครงสร้างเดียวกับหน้าหลัก -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">Portfolio</span>
+        <span class="brand-name">My Portfolio</span>
+      </a>
+
+      <div class="header-nav-wrapper">
+        <nav class="site-nav" aria-label="เมนูหลัก">
+          <a href="index.html#about">เกี่ยวกับฉัน</a>
+          <a href="index.html#skills">ทักษะ</a>
+          <a href="index.html#projects">ผลงาน</a>
+          <a href="index.html#cost-estimator">ประมาณราคา</a>
+          <!-- กำหนด aria-current="page" เพื่อบอกตำแหน่งหน้าปัจจุบันสำหรับ Screen Reader -->
+          <a href="register.html" class="nav-register-link active" aria-current="page">สมัครสมาชิก</a>
+        </nav>
+
+        <!-- ปุ่มสลับโหมดมืด/สว่าง รองรับการใช้งานร่วมกันทุกหน้า -->
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="สลับโหมดมืด/สว่าง"
+          title="สลับโหมดมืด/สว่าง">
+          <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
+          <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
+          <span class="theme-text">โหมดมืด</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <!-- การ์ดหลักของหน้าสมัครสมาชิก ใช้ธีมสีและกรอบเดียวกับ Portfolio เดิม -->
+    <section class="content-section register-section" aria-labelledby="register-title">
+      <div class="register-header">
+        <a href="index.html" class="back-link">&larr; กลับหน้าหลัก Portfolio</a>
+        <div class="section-title-wrapper">
+          <h1 id="register-title" class="register-title">สมัครสมาชิก</h1>
+          <span class="section-subtitle">ลงทะเบียนเพื่อติดตามผลงานใหม่ และรับคำปรึกษาการพัฒนาเว็บไซต์</span>
+        </div>
+        <p class="required-note">
+          ช่องที่มีเครื่องหมาย <span class="required-mark" aria-hidden="true">*</span> เป็นข้อมูลที่จำเป็นต้องกรอก
+        </p>
+      </div>
+
+      <!-- กล่องพื้นหลังสีขาว/เข้มด้านใน ช่วยให้กรอกข้อมูลและอ่านตัวอักษรได้ชัดเจน -->
+      <div class="register-form-card">
+        <!-- แท็ก <form> ครอบแบบฟอร์มทั้งหมด พร้อมกำหนด method และ id -->
+        <form id="registerForm" class="register-form" action="#" method="post">
+          <div class="form-grid">
+            <!-- 1. ชื่อ-นามสกุล (type="text") -->
+            <div class="form-group">
+              <label for="fullName" class="form-label">
+                ชื่อ-นามสกุล <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                class="form-control"
+                placeholder="เช่น พงศทร จริยะวัฒนา"
+                autocomplete="name"
+                minlength="2"
+                required
+              />
+            </div>
+
+            <!-- 2. อีเมล (type="email") -->
+            <div class="form-group">
+              <label for="email" class="form-label">
+                อีเมล <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="example@email.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <!-- 3. รหัสผ่าน (type="password") -->
+            <div class="form-group">
+              <label for="password" class="form-label">
+                รหัสผ่าน <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                placeholder="กรอกรหัสผ่านอย่างน้อย 8 ตัวอักษร"
+                autocomplete="new-password"
+                minlength="8"
+                aria-describedby="passwordHint"
+                required
+              />
+              <small id="passwordHint" class="form-hint">ความยาวอย่างน้อย 8 ตัวอักษร</small>
+            </div>
+
+            <!-- 4. เบอร์โทรศัพท์ (type="tel") -->
+            <div class="form-group">
+              <label for="phone" class="form-label">
+                เบอร์โทรศัพท์ <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="form-control"
+                placeholder="เช่น 081-234-5678"
+                autocomplete="tel"
+                inputmode="tel"
+                pattern="0[0-9\-\s]{8,12}"
+                title="กรุณากรอกเบอร์โทรศัพท์ที่ขึ้นต้นด้วย 0 จำนวน 9-10 หลัก"
+                aria-describedby="phoneHint"
+                required
+              />
+              <small id="phoneHint" class="form-hint">ตัวอย่าง: 0812345678 หรือ 081-234-5678</small>
+            </div>
+
+            <!-- 5. วันเดือนปีเกิด (type="date") -->
+            <div class="form-group">
+              <label for="birthdate" class="form-label">
+                วันเดือนปีเกิด <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="date"
+                id="birthdate"
+                name="birthdate"
+                class="form-control"
+                autocomplete="bday"
+                min="1920-01-01"
+                required
+              />
+            </div>
+
+            <!-- 6. เพศ (type="radio") จัดกลุ่มด้วย <fieldset> และ <legend> -->
+            <fieldset class="form-fieldset">
+              <legend class="form-legend">
+                เพศ <span class="required-mark" aria-hidden="true">*</span>
+              </legend>
+              <div class="choice-group">
+                <label class="choice-item" for="genderMale">
+                  <input type="radio" id="genderMale" name="gender" value="ชาย" required />
+                  <span>ชาย</span>
+                </label>
+                <label class="choice-item" for="genderFemale">
+                  <input type="radio" id="genderFemale" name="gender" value="หญิง" />
+                  <span>หญิง</span>
+                </label>
+                <label class="choice-item" for="genderUnspecified">
+                  <input type="radio" id="genderUnspecified" name="gender" value="ไม่ระบุ" />
+                  <span>ไม่ระบุ</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- 7. งานอดิเรก (type="checkbox") จัดกลุ่มด้วย <fieldset> และ <legend> -->
+            <fieldset class="form-fieldset form-group--full">
+              <legend class="form-legend">งานอดิเรก (เลือกได้มากกว่า 1 ข้อ)</legend>
+              <div class="choice-group choice-group--wrap">
+                <label class="choice-item" for="hobbySleep">
+                  <input type="checkbox" id="hobbySleep" name="hobbies" value="นอนหลับพักผ่อน" />
+                  <span>นอนหลับพักผ่อน</span>
+                </label>
+                <label class="choice-item" for="hobbyCoding">
+                  <input type="checkbox" id="hobbyCoding" name="hobbies" value="เขียนโปรแกรม / พัฒนาเว็บ" />
+                  <span>เขียนโปรแกรม / พัฒนาเว็บ</span>
+                </label>
+                <label class="choice-item" for="hobbyDesign">
+                  <input type="checkbox" id="hobbyDesign" name="hobbies" value="ออกแบบ UI/UX" />
+                  <span>ออกแบบ UI/UX</span>
+                </label>
+                <label class="choice-item" for="hobbyGaming">
+                  <input type="checkbox" id="hobbyGaming" name="hobbies" value="เล่นเกม / ฟังเพลง" />
+                  <span>เล่นเกม / ฟังเพลง</span>
+                </label>
+                <label class="choice-item" for="hobbyReading">
+                  <input type="checkbox" id="hobbyReading" name="hobbies" value="อ่านหนังสือ" />
+                  <span>อ่านหนังสือ</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- 8. ระดับการศึกษา (<select> และ <option>) -->
+            <div class="form-group form-group--full">
+              <label for="education" class="form-label">
+                ระดับการศึกษา <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select id="education" name="education" class="form-control" required>
+                <option value="" disabled selected>-- กรุณาเลือกระดับการศึกษา --</option>
+                <option value="มัธยมศึกษาตอนปลาย / ปวช.">มัธยมศึกษาตอนปลาย / ปวช.</option>
+                <option value="อนุปริญญา / ปวส.">อนุปริญญา / ปวส.</option>
+                <option value="ปริญญาตรี">ปริญญาตรี</option>
+                <option value="ปริญญาโท">ปริญญาโท</option>
+                <option value="ปริญญาเอก">ปริญญาเอก</option>
+                <option value="อื่นๆ">อื่นๆ</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ปุ่มควบคุม: ปุ่มหลักสำหรับส่งข้อมูล และปุ่มรองสำหรับล้างค่า -->
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">สมัครสมาชิก</button>
+            <button type="reset" class="btn-secondary">ล้างข้อมูล</button>
+          </div>
+        </form>
+
+        <!-- พื้นที่แจ้งเตือนผลลัพธ์หลังกดสมัครสมาชิก (รองรับ Screen Reader ด้วย aria-live) -->
+        <div id="registerStatus" class="register-status" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ส่วนท้ายเว็บไซต์ (Footer) เหมือนหน้าหลักทุกประการ -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-developer">พัฒนาโดย Copilot</p>
+      <p class="footer-collaborator">ft. นายพงศทร จริยะวัฒนา</p>
+      <p class="footer-copy">&copy; 2026 My Portfolio. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

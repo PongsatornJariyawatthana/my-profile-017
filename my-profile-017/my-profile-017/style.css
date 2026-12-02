@@ -43,10 +43,19 @@
   --shadow-card: 0 10px 25px -5px rgba(25, 168, 6, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
   --shadow-hover: 0 16px 30px -4px rgba(15, 39, 71, 0.18);
   --transition-speed: 0.3s;
+
+  /* ตัวแปรเสริมสำหรับแบบฟอร์มและ Focus State (Light Mode) */
+  --focus-ring: rgba(21, 128, 61, 0.25);
+  --choice-hover-bg: rgba(21, 128, 61, 0.06);
+  --choice-checked-bg: #dcfce7;
+  --btn-primary-bg: #15803d;
+  --btn-primary-hover: #166534;
+  --btn-primary-text: #ffffff;
 }
 
 /* Dark Mode Palette */
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-page: #0b1120;
   --bg-header: #0f172a;
   --header-text: #f8fafc;
@@ -83,6 +92,14 @@
   
   --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(163, 230, 53, 0.1);
   --shadow-hover: 0 16px 30px -4px rgba(0, 0, 0, 0.7);
+
+  /* ตัวแปรเสริมสำหรับแบบฟอร์มและ Focus State (Dark Mode) */
+  --focus-ring: rgba(163, 230, 53, 0.3);
+  --choice-hover-bg: rgba(163, 230, 53, 0.08);
+  --choice-checked-bg: rgba(34, 197, 94, 0.18);
+  --btn-primary-bg: #22c55e;
+  --btn-primary-hover: #4ade80;
+  --btn-primary-text: #052e16;
 }
 
 /* ==========================================================================
@@ -98,6 +115,9 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-page);
   color: var(--text-main);
   font-family: var(--font-family);
@@ -163,7 +183,8 @@ body {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .site-nav a {
@@ -171,15 +192,58 @@ body {
   font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   padding: 6px 10px;
   border-radius: 6px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .site-nav a:hover,
 .site-nav a:focus-visible {
   background-color: rgba(255, 255, 255, 0.15);
   text-decoration: none;
+}
+
+.site-nav a:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+.back-link:focus-visible {
+  outline: 3px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+/* ปุ่มเมนู "สมัครสมาชิก" บนแถบ Navigation ให้เด่นและสอดคล้องกับธีมมะนาว-เขียว */
+.site-nav a.nav-register-link {
+  background-color: var(--card-section-bg);
+  color: #172033;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .site-nav a.nav-register-link {
+  background-color: var(--accent-lime);
+  color: #0f172a;
+}
+
+.site-nav a.nav-register-link:hover,
+.site-nav a.nav-register-link:focus-visible,
+.site-nav a.nav-register-link.active {
+  background-color: #ffffff;
+  color: #15803d;
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .site-nav a.nav-register-link:hover,
+[data-theme="dark"] .site-nav a.nav-register-link:focus-visible,
+[data-theme="dark"] .site-nav a.nav-register-link.active {
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 /* Dark Mode Switch Button */
@@ -236,6 +300,9 @@ body {
    ========================================================================== */
 .page-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 0 auto;
+  align-content: start;
   width: min(100% - 32px, 1080px);
   margin: 28px auto 40px;
   gap: 24px;
@@ -672,6 +739,275 @@ button:active {
 }
 
 /* ==========================================================================
+   Registration Page & Form Styles (หน้าสมัครสมาชิก)
+   ========================================================================== */
+.register-section {
+  grid-column: 1 / -1;
+  width: min(100%, 780px);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.register-header {
+  margin-bottom: 18px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--card-inner-bg);
+  border: 1px solid var(--project-card-border);
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+.back-link:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  transform: translateX(-2px);
+}
+
+.register-header .section-title-wrapper {
+  margin-bottom: 8px;
+}
+
+.register-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--title-red);
+  line-height: 1.25;
+}
+
+.required-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.required-mark {
+  color: var(--title-red);
+  font-weight: 700;
+}
+
+/* การ์ดแบบฟอร์มพื้นผิวด้านใน (Inner Card) เพื่อความชัดเจนของ Input และ Label */
+.register-form-card {
+  background-color: var(--card-inner-bg);
+  border: 1px solid var(--project-card-border);
+  border-radius: 14px;
+  padding: 26px 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-label,
+.form-legend {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-control {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--project-card-border);
+  border-radius: 10px;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-control:hover {
+  border-color: var(--accent-green);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* แสดงขอบแดงเฉพาะหลังผู้ใช้พิมพ์แล้วแต่ข้อมูลยังไม่ถูกต้อง */
+.form-control:user-invalid {
+  border-color: var(--title-red);
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* จัดกลุ่ม Radio และ Checkbox ด้วย Fieldset / Legend */
+.form-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.form-legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choice-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--project-card-border);
+  border-radius: 10px;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.choice-item input[type="radio"],
+.choice-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent-green);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.choice-item:hover {
+  border-color: var(--accent-green);
+  background-color: var(--choice-hover-bg);
+  transform: translateY(-1px);
+}
+
+.choice-item:focus-within {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.choice-item:has(input:checked) {
+  border-color: var(--accent-green);
+  background-color: var(--choice-checked-bg);
+  font-weight: 600;
+}
+
+/* ปุ่มควบคุมฟอร์ม: แยก Primary (สมัครสมาชิก) และ Secondary (ล้างข้อมูล) ให้ชัดเจน */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--project-card-border);
+}
+
+.form-actions button {
+  margin-top: 0;
+  min-height: 46px;
+  padding: 11px 26px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.26);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.34);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 2px solid var(--project-card-border);
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(217, 4, 41, 0.08);
+  color: var(--title-red);
+  border-color: var(--title-red);
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #fecaca;
+  border-color: #ef4444;
+}
+
+/* กล่องแจ้งเตือนสถานะหลังส่งแบบฟอร์ม */
+.register-status {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border-left: 5px solid var(--accent-green);
+  background-color: var(--choice-checked-bg);
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.register-status h2 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  color: #14532d;
+}
+
+[data-theme="dark"] .register-status h2 {
+  color: #86efac;
+}
+
+.register-status p {
+  margin: 4px 0;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .site-footer {
@@ -745,6 +1081,24 @@ button:active {
     padding: 18px 14px;
   }
 
+  .register-form-card {
+    padding: 18px 14px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
   .filter-controls {
     justify-content: center;
   }
@@ -760,7 +1114,8 @@ button:active {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .profile-card {
+  .profile-card,
+  .register-section {
     grid-column: 1 / -1;
   }
 

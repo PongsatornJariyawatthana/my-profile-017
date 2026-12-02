@@ -41,20 +41,20 @@ document.addEventListener('DOMContentLoaded', function () {
     return `จำนวน ${pages.toLocaleString('th-TH')} หน้า รวมค่าบริการ ${totalCost.toLocaleString('th-TH')} บาท`;
   }
 
-  // ถามชื่อผู้เยี่ยมชมผ่าน prompt เดิม
-  const visitorName = prompt('กรุณากรอกชื่อของคุณ');
-  const displayName = visitorName && visitorName.trim()
-    ? visitorName.trim()
-    : 'ผู้เยี่ยมชม';
+  // ถามชื่อผู้เยี่ยมชมผ่าน prompt เดิม (ทำงานเฉพาะหน้าหลักที่มี element #greetingMessage)
   if (greetingMessage) {
+    const visitorName = prompt('กรุณากรอกชื่อของคุณ');
+    const displayName = visitorName && visitorName.trim()
+      ? visitorName.trim()
+      : 'ผู้เยี่ยมชม';
     greetingMessage.textContent = `ยินดีต้อนรับคุณ ${displayName} เข้าสู่เว็บไซต์ Portfolio ของฉัน`;
   }
 
-  // ถามจำนวนหน้าที่ต้องการพัฒนาผ่าน prompt เดิม
-  const pageCountInput = prompt('ต้องการให้พัฒนาเว็บไซต์จำนวนกี่หน้า?');
-  const pageCount = Number(pageCountInput);
-
+  // ถามจำนวนหน้าที่ต้องการพัฒนาผ่าน prompt เดิม (ทำงานเฉพาะหน้าหลักที่มี element #estimateMessage)
   if (estimateMessage) {
+    const pageCountInput = prompt('ต้องการให้พัฒนาเว็บไซต์จำนวนกี่หน้า?');
+    const pageCount = Number(pageCountInput);
+
     if (pageCountInput === null) {
       estimateMessage.textContent = 'ยกเลิกการประมาณราคา';
     } else if (!Number.isInteger(pageCount) || pageCount < 1) {
@@ -192,6 +192,57 @@ document.addEventListener('DOMContentLoaded', function () {
         // อัปเดตตัวเลขจำนวนผลงาน
         updateVisibleCount(visibleItems);
       });
+    });
+  }
+
+  /* ==========================================================================
+     4. Registration Form (จัดการแบบฟอร์มหน้าสมัครสมาชิก)
+     ========================================================================== */
+  const registerForm = document.getElementById('registerForm');
+  const registerStatus = document.getElementById('registerStatus');
+  const birthdateInput = document.getElementById('birthdate');
+
+  if (birthdateInput) {
+    birthdateInput.max = new Date().toISOString().split('T')[0];
+  }
+
+  if (registerForm && registerStatus) {
+    registerForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(registerForm);
+      const hobbies = formData.getAll('hobbies');
+
+      // สร้างข้อความสรุปผลด้วย textContent เพื่อความปลอดภัย (ป้องกัน XSS)
+      registerStatus.replaceChildren();
+
+      const heading = document.createElement('h2');
+      heading.textContent = 'สมัครสมาชิกสำเร็จ!';
+
+      const summary = [
+        `ชื่อ-นามสกุล: ${formData.get('fullName') || '-'}`,
+        `อีเมล: ${formData.get('email') || '-'}`,
+        `เบอร์โทรศัพท์: ${formData.get('phone') || '-'}`,
+        `วันเดือนปีเกิด: ${formData.get('birthdate') || '-'}`,
+        `เพศ: ${formData.get('gender') || '-'}`,
+        `งานอดิเรก: ${hobbies.length > 0 ? hobbies.join(', ') : 'ไม่ได้ระบุ'}`,
+        `ระดับการศึกษา: ${formData.get('education') || '-'}`
+      ];
+
+      registerStatus.appendChild(heading);
+      summary.forEach(function (line) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        registerStatus.appendChild(p);
+      });
+
+      registerStatus.hidden = false;
+      registerStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    registerForm.addEventListener('reset', function () {
+      registerStatus.hidden = true;
+      registerStatus.replaceChildren();
     });
   }
 });
